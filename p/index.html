@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redirecting...</title>
-  <meta http-equiv="refresh" content="0; url=../" />
+  <title>Redirecting to CTeCL...</title>
+  <!-- Redireciona após 3 segundos -->
+  <meta http-equiv="refresh" content="3; url=../" />
   <link rel="canonical" href="../" />
   <style>
     body {
@@ -20,26 +21,48 @@
     }
     .msg {
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 1rem;
+      line-height: 1.6;
     }
     .msg a {
       color: #58a6ff;
       text-decoration: none;
+      border-bottom: 1px dashed #58a6ff;
     }
     .msg a:hover {
-      text-decoration: underline;
+      color: #00ff41;
+      border-bottom-color: #00ff41;
+    }
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background-color: #00ff41;
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
   </style>
 </head>
 <body>
   <div class="msg">
-    <p>Redirecting to CTecL portfolio...</p>
-    <p style="margin-top: 1rem; font-size: 0.8rem; color: #8b949e;">
+    <p>
+      <span style="color: #58a6ff;">flavia@ctecl</span>:~/p$ cd ..<span class="cursor"></span>
+    </p>
+    <p style="margin-top: 1.5rem; color: #8b949e;">
+      Redirecting to portfolio in 3 seconds...<br/>
       If not redirected, <a href="../">click here</a>.
     </p>
   </div>
   <script>
-    window.location.href = '../';
+    // Aguarda 3 segundos antes de redirecionar via JS
+    setTimeout(() => {
+      window.location.href = '../';
+    }, 3000);
   </script>
 </body>
 </html>
