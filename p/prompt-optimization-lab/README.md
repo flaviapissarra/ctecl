@@ -1,16 +1,16 @@
 # Prompt Optimization & Evaluation Lab
 
-Este projeto é um módulo do **CTeCL (Computational Linguistics & AI Research Lab)** focado em benchmarking sistemático de estratégias de prompt engineering.
+This project is a module on **CTeCL (Computational Linguistics & AI Research Lab)** focused on systematic benchmarking of prompt engineering strategies.
 
-## 🎯 Objetivo
-Comparar a eficácia de três estratégias fundamentais (Zero-Shot, Few-Shot e Chain-of-Thought) na tarefa de [inserir tarefa, ex: Extração de Entidades / Q&A], utilizando métricas objetivas de acurácia.
+## 🎯 Goal
+Compare the **effectiveness** of 3 fundamental strategies (Zero-Shot, Few-Shot, and Chain-of-Thought) in [e.g., Named Entity Recognition / Q&A], using objective accuracy metrics.
 
-## 🏗️ Arquitetura
-O projeto segue o padrão de design **Strategy Pattern**, permitindo a troca de prompts sem alterar a lógica de execução do cliente LLM.
+## 🏗️ Architecture
+The project follows the **Strategy** design pattern, allowing prompts to be swapped without altering the LLM client's execution logic.
 
 ```text
 src/
-├── client.py       # Wrapper singleton para a API (OpenAI/Anthropic)
-├── strategies.py   # Definição declarativa dos templates de prompt
-└── evaluator.py    # Pipeline de execução e cálculo de métricas
+├── client.py       # Singleton wrapper for the API (OpenAI/Anthropic)
+├── strategies.py   # Declarative definition of prompt templates
+└── evaluator.py    # Execution pipeline and metrics calculation
 ```
