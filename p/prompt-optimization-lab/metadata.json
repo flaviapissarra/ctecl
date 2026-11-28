@@ -1,0 +1,7 @@
+{
+  "title": "Prompt Optimization & Evaluation Lab",
+  "category": "MLOps & LLM Evaluation",
+  "status": "In Development",
+  "description": "A systematic benchmarking environment for testing and optimizing LLM prompts (Zero-shot, Few-shot, Chain-of-Thought). Includes automated evaluation metrics to measure accuracy, relevance, and hallucination rates in production-like scenarios.",
+  "tags": ["Prompt Engineering", "LLM Evaluation", "MLOps", "Python", "RAGAS", "Generative AI"]
+}
