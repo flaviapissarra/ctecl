@@ -1,3 +1,4 @@
+```text
 trilingual-hybrid-search/
 ├── .github/workflows/ci.yml   # Runs ruff (linter) + pytest automatically on push
 ├── data/
@@ -12,3 +13,4 @@ trilingual-hybrid-search/
 │   └── test_search.py         # Unit tests using small mock vectors
 ├── Makefile                   # Shortcuts: make setup, make demo, make benchmark
 └── pyproject.toml             # Dependencies (fastembed, qdrant-client, typer, rich)
+```
