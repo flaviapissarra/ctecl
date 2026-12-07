@@ -1,0 +1,7 @@
+{
+  "title": "Cross-Lingual Hybrid Search Engine",
+  "category": "Information Retrieval & Multilingual NLP",
+  "status": "In Development",
+  "description": "An offline, Linux-terminal hybrid search engine combining dense semantic embeddings (BAAI/bge-m3) and sparse lexical matching in local Qdrant to retrieve passages across English, Spanish, and Portuguese corpora with int8 vector quantization.",
+  "tags": ["Hybrid-Search", "Multilingual-NLP", "BGE-M3", "Qdrant", "ONNX", "CLI"]
+}
