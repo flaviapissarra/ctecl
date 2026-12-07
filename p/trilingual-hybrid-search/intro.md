@@ -1,97 +1,28 @@
-# Trilingual Hybrid Search
+# trilingual-hybrid-search
 
-A lightweight, local-first hybrid search engine supporting **English (EN)**, **Spanish (ES)**, and **Portuguese (PT)**. Powered by **BGE-M3** (via FastEmbed/ONNX with zero Hugging Face runtime dependencies) and **Qdrant** local disk storage.
+**Offline Cross-Lingual Hybrid Vector Search CLI (EN / ES / PT)**
 
-## Features
+`trilingual-hybrid-search` is a headless, Linux-terminal retrieval engine designed to search across English, Spanish, and Portuguese corpora without external cloud APIs or third-party model hub accounts. 
 
-- **Trilingual Retrieval:** Seamless semantic and lexical matching across English, Spanish, and Portuguese documents.
-- **Zero-HF Runtime:** Generates dense and sparse embeddings locally using `FastEmbed` and `ONNX`.
-- **Local Vector Storage:** Persists hybrid collections directly to disk via `qdrant-client` (no external server or Docker required for the demo).
-- **Rich CLI & Benchmarks:** Built-in terminal commands to ingest data, query the index, and measure `p95` latency, RAM consumption, and `MRR@5`.
-- **Offline Demo Ready:** Includes a bundled sample corpus (`corpus_sample.jsonl`) of 50–100 multilingual documents.
+Instead of relying solely on dense semantic search—which often misses exact verb conjugations, gendered nouns, and regional terminology—it combines dense embeddings and sparse lexical weights from **BAAI's `bge-m3`** encoder inside a local **Qdrant** storage engine via **ONNX Runtime**.
 
-## Project Structure
+---
 
-```text
-trilingual-hybrid-search/
-├── .github/workflows/ci.yml   # Runs ruff (linter) + pytest automatically on push
-├── data/
-│   └── corpus_sample.jsonl    # 50–100 local EN/ES/PT documents (bundled for offline demo)
-├── src/hybrid_search/
-│   ├── __init__.py
-│   ├── cli.py                 # Terminal commands (ingest, search, benchmark)
-│   ├── embedder.py            # Loads BGE-M3 via FastEmbed/ONNX (zero Hugging Face)
-│   ├── store.py               # Manages local Qdrant disk storage & hybrid collections
-│   └── metrics.py             # Calculates latency (p95), RAM usage, and MRR@5
-├── tests/
-│   └── test_search.py         # Unit tests using small mock vectors
-├── Makefile                   # Shortcuts: make setup, make demo, make benchmark
-└── pyproject.toml             # Dependencies (fastembed, qdrant-client, typer, rich)
-```
+### Core Research Themes
+* **Hybrid Retrieval & Reciprocal Rank Fusion (RRF):** Merging dense vector similarity with sparse lexical matching to handle rich Romance-language morphology and exact domain terms.
+* **Cross-Lingual Embeddings:** Querying Portuguese or Spanish technical documents directly in English (and vice versa) within a unified vector space.
+* **Sovereign & Local-First AI:** Built around open-source Chinese encoder architecture (`BAAI/bge-m3`) running via `FastEmbed` and local disk-mode Qdrant—zero Docker daemons or cloud keys required.
 
-## Quickstart
+---
 
-### 1. Setup
+### Systems & Code Optimization Focus
+* **Scalar Vector Quantization (`int8`):** Benchmarks `float32` vs. `int8` quantized collections to demonstrate RAM and disk footprint reduction with minimal retrieval loss.
+* **Latency & Retrieval Quality:** Tracks `p95` search latency (`ms`) alongside **MRR@5 (Mean Reciprocal Rank)** across a curated trilingual test set.
+* **ONNX CPU Acceleration:** Optimized for fast local execution on standard Linux CPU hardware.
 
-Clone the repository and install dependencies using the `Makefile` (or directly via `pip`):
+---
 
+### Terminal Preview
 ```bash
-git clone https://github.com
-cd trilingual-hybrid-search
-make setup
+\(trilingual-hybrid-search ingest --input data/corpus_sample.jsonl --quantize int8\) trilingual-hybrid-search search --lang pt,es "data privacy compliance rules" --top-k 5
 ```
-
-*(Alternatively: `pip install -e ".[dev]"`)*
-
-### 2. Run the Offline Demo
-
-Ingest the bundled trilingual sample dataset and run sample queries:
-
-```bash
-make demo
-```
-
-### 3. Run Benchmarks
-
-Evaluate retrieval quality (`MRR@5`), `p95` query latency, and memory footprint:
-
-```bash
-make benchmark
-```
-
-## CLI Usage
-
-You can interact directly with the CLI built with `Typer` and `Rich`:
-
-```bash
-# Ingest a custom JSONL corpus into local Qdrant storage
-hybrid-search ingest --input data/corpus_sample.jsonl
-
-# Search across EN, ES, and PT documents
-hybrid-search search "como configurar busca híbrida local" --top-k 5
-
-# Run performance and accuracy metrics
-hybrid-search benchmark --queries data/eval_queries.jsonl
-```
-
-## Testing & CI
-
-This project uses `ruff` for linting/formatting and `pytest` for unit testing with lightweight mock vectors (no heavy model downloads required in CI):
-
-```bash
-ruff check .
-pytest
-```
-
-Every push triggers `.github/workflows/ci.yml` automatically.
-
-## Tech Stack
-
-- **Embeddings:** [FastEmbed](https://github.com) (`BAAI/bge-m3` via ONNX Runtime)
-- **Vector Database:** [Qdrant](https://qdrant.tech) (Local Disk Mode)
-- **CLI & UI:** [Typer](https://tiangolo.com) & [Rich](https://github.com)
-- **Tooling:** Ruff, Pytest, `pyproject.toml`
-
-## License
-
-Distributed under the MIT License. See `LICENSE` for more information.
