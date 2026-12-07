@@ -1,8 +1,0 @@
-{
-  "id": "multilingual-nlp-data-pipeline",
-  "title": "Multilingual NLP Data Pipeline",
-  "description": "Automated ETL pipeline for PT/EN/ES text corpora. Python scripts for ingestion, cleaning, deduplication, and quality validation to ensure consistent formatting for downstream LLM training.",
-  "status": "v0.1 · Demo",
-  "tags": ["#Python", "#DataEngineering", "#ETL", "#NLP", "#CorpusLinguistics"],
-  "link": "/ctecl/p/multilingual-nlp-data-pipeline/"
-}
