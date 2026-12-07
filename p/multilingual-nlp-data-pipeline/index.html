@@ -1,49 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multilingual NLP Data Pipeline | CTecL</title>
-    <style>
-        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 2rem; }
-        .container { max-width: 800px; margin: 0 auto; border: 1px solid #2ea043; border-radius: 8px; padding: 2rem; }
-        .badge { display: inline-block; background: #2ea043; color: #0d1117; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-bottom: 1rem; }
-        h1 { color: #ffffff; font-size: 2rem; margin-top: 0; }
-        p { line-height: 1.6; color: #8b949e; }
-        .tags { margin: 1.5rem 0; }
-        .tag { display: inline-block; background: #161b22; border: 1px solid #30363d; color: #58a6ff; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; margin-right: 8px; margin-bottom: 8px; }
-        .btn-group { margin-top: 2rem; display: flex; gap: 1rem; }
-        .btn { padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: 0.2s; }
-        .btn-primary { background: #2ea043; color: #0d1117; }
-        .btn-primary:hover { background: #3fb950; }
-        .btn-secondary { background: transparent; color: #2ea043; border: 1px solid #2ea043; }
-        .btn-secondary:hover { background: rgba(46, 160, 67, 0.1); }
-        .focus { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed #30363d; }
-        .focus strong { color: #2ea043; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilingual NLP Data Pipeline · CTecL</title>
+  <meta name="description" content="Automated ETL pipeline ingesting, cleaning, and validating multilingual text corpora (PT/EN/ES) to ensure data quality and consistency for downstream LLM training." />
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
 </head>
 <body>
-    <div class="container">
-        <span class="badge">v0.1 · DEMO</span>
-        <h1>Multilingual NLP Data Pipeline</h1>
-        <p>An automated ETL pipeline designed to ingest, clean, and validate multilingual text corpora (PT, EN, ES) for LLM training. It handles deduplication, noise reduction, and language distribution validation, transforming raw scraped text into production-ready datasets.</p>
-        
-        <div class="tags">
-            <span class="tag">#Python</span>
-            <span class="tag">#DataEngineering</span>
-            <span class="tag">#ETL</span>
-            <span class="tag">#NLP</span>
-            <span class="tag">#CorpusLinguistics</span>
+
+  <div class="content">
+    <header>
+      <span class="cli-prompt">
+        <span class="path">flavia@ctecl</span>:~/p/multilingual-nlp-data-pipeline$
+        <span class="cursor"></span>
+      </span>
+
+      <nav style="margin-bottom: 2rem;">
+        <a href="https://flaviapissarra.github.io/ctecl/" class="contact-link">
+          ← Back to CTecL Portfolio
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="project-card" style="max-width: 720px; margin: 0 auto;">
+        <span class="project-status">In Development</span>
+
+        <h1 class="project-title" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          Multilingual NLP Data Pipeline
+        </h1>
+
+        <p class="project-desc" style="font-size: 0.95rem; line-height: 1.7;">
+          An automated ETL pipeline designed to ingest, clean, and validate multilingual text corpora (PT, EN, ES) for LLM training. It handles deduplication, noise reduction, and language distribution validation, transforming raw scraped text into production-ready datasets.
+        </p>
+
+        <div class="tech-tags" style="margin-top: 1.5rem;">
+          <span class="tech-tag">#Python</span>
+          <span class="tech-tag">#DataEngineering</span>
+          <span class="tech-tag">#ETL</span>
+          <span class="tech-tag">#NLP</span>
+          <span class="tech-tag">#CorpusLinguistics</span>
         </div>
 
-        <div class="btn-group">
-            <a href="app/" class="btn btn-primary">View Live Demo →</a>
-            <a href="https://github.com/fppissarra" class="btn btn-secondary">View Code on GitHub</a>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="https://github.com/flaviapissarra/ctecl/tree/main/p/fact-checking-rag-agent"
+             class="contact-link"
+             style="background: var(--terminal-green); color: var(--bg-color); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); font-weight: 600;">
+            View Code on GitHub →
+          </a>
+          <a href="/app" class="contact-link" style="border: 1px solid var(--border-color); padding: 0.6rem 1.2rem; border-radius: var(--radius-md);">
+            Live Demo (Soon)
+          </a>
         </div>
 
-        <div class="focus">
-            <p><strong>Current Focus:</strong> Implementing automated quality metrics (e.g., perplexity filtering) and scaling the pipeline to process >10GB of raw text data efficiently.</p>
-        </div>
-    </div>
+        <p style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--border-color); font-size: 0.85rem; color: var(--text-secondary);">
+          <strong style="color: var(--terminal-green);">Current Focus:</strong>
+          Implementing automated quality metrics (e.g., perplexity filtering) and scaling the pipeline to process >10GB of raw text data efficiently.
+        </p>
+      </article>
+    </main>
+  </div>
+
 </body>
 </html>
