@@ -1,0 +1,7 @@
+{
+  "title": "SLM-as-a-Judge Linguistic Benchmark",
+  "category": "AI Evaluation & Computational Linguistics",
+  "status": "Developing",
+  "description": "An asynchronous Linux CLI evaluation pipeline using DeepSeek-R1 and Qwen2.5 Small Language Models to benchmark cross-lingual accuracy, regional idioms, and false cognates across English, Spanish, and Portuguese.",
+  "tags": ["SLM-Evaluation", "Computational-Linguistics", "DeepSeek-R1", "Qwen2.5", "AsyncIO", "CLI"]
+}
