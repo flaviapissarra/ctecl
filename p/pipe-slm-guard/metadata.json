@@ -1,0 +1,7 @@
+{
+  "title": "Real-Time Multilingual PII & Tone Guardrail",
+  "category": "AI Safety & Systems Optimization",
+  "status": "Planned",
+  "description": "A low-latency Unix pipe (stdin/stdout) middleware combining spaCy NER and quantized Qwen2.5 Small Language Models for offline PII redaction and tone filtering on CPU.",
+  "tags": ["AI-Safety", "SLM", "Qwen2.5", "spaCy", "Unix-Pipe", "CPU-Optimization"]
+}
